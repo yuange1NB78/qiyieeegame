@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🐧 跳舞的企鹅</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{
+    margin:0;height:100%;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 25%, #24365e 0%, #101726 45%, #05070d 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  .stage{position:relative;width:320px;height:440px}
+
+  /* 地面光晕 */
+  .floor{
+    position:absolute;left:50%;bottom:0;width:300px;height:130px;margin-left:-150px;
+    background:radial-gradient(ellipse at 50% 100%, rgba(120,200,255,.28), rgba(120,200,255,0) 70%);
+    filter:blur(6px);
+  }
+
+  /* 影子 */
+  .shadow{
+    position:absolute;left:50%;bottom:36px;width:150px;height:26px;margin-left:-75px;border-radius:50%;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.6), rgba(0,0,0,0) 70%);
+    animation:shadowPulse .6s ease-in-out infinite;
+  }
+  @keyframes shadowPulse{
+    0%,100%{transform:scale(1);opacity:.7}
+    50%{transform:scale(.78);opacity:.4}
+  }
+
+  /* 整体上下蹦 */
+  .penguin{
+    position:absolute;left:50%;bottom:44px;width:200px;height:240px;margin-left:-100px;
+    animation:bob .6s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-18px)}
+  }
+
+  /* 左右摇摆 */
+  .sway{width:100%;height:100%;transform-origin:50% 100%;animation:sway 1.2s ease-in-out infinite}
+  @keyframes sway{
+    0%,100%{transform:rotate(-7deg)}
+    50%{transform:rotate(7deg)}
+  }
+
+  svg{display:block;width:100%;height:100%;overflow:visible}
+
+  /* 翅膀扑腾 */
+  .wing{transform-box:view-box}
+  .wing-l{transform-origin:60px 100px;animation:flapL .6s ease-in-out infinite}
+  .wing-r{transform-origin:140px 100px;animation:flapR .6s ease-in-out infinite}
+  @keyframes flapL{0%,100%{transform:rotate(0deg)}50%{transform:rotate(30deg)}}
+  @keyframes flapR{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-30deg)}}
+
+  /* 脑袋点头 */
+  .head{transform-box:view-box;transform-origin:100px 120px;animation:nod .6s ease-in-out infinite}
+  @keyframes nod{
+    0%,100%{transform:rotate(-5deg)}
+    50%{transform:rotate(5deg)}
+  }
+
+  /* 双脚轮流踏步 */
+  .foot{transform-box:view-box;transform-origin:center}
+  .foot-l{animation:stepL .6s ease-in-out infinite}
+  .foot-r{animation:stepR .6s ease-in-out infinite;animation-delay:.3s}
+  @keyframes stepL{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes stepR{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* 飘起来的音符 */
+  .note{position:absolute;font-size:24px;opacity:0;animation:float 2.4s linear infinite;filter:drop-shadow(0 0 6px rgba(120,200,255,.7))}
+  @keyframes float{
+    0%{opacity:0;transform:translateY(0) rotate(-12deg) scale(.6)}
+    20%{opacity:1}
+    100%{opacity:0;transform:translateY(-190px) rotate(22deg) scale(1.15)}
+  }
+  .n1{left:34px;bottom:290px;animation-delay:0s}
+  .n2{right:30px;bottom:310px;animation-delay:.8s}
+  .n3{left:66px;bottom:350px;animation-delay:1.6s}
+  .n4{right:62px;bottom:270px;animation-delay:1.2s}
+
+  .tip{
+    position:absolute;left:0;right:0;bottom:-6px;text-align:center;
+    color:#7f93b8;font-size:13px;letter-spacing:2px;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="floor"></div>
+    <div class="shadow"></div>
+
+    <div class="penguin">
+      <div class="sway">
+        <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- 脚 -->
+          <ellipse class="foot foot-l" cx="76" cy="222" rx="20" ry="9" fill="#ff9f1c"/>
+          <ellipse class="foot foot-r" cx="124" cy="222" rx="20" ry="9" fill="#ff9f1c"/>
+
+          <!-- 翅膀 -->
+          <g class="wing wing-l">
+            <ellipse cx="45" cy="150" rx="18" ry="52" fill="#171a26"/>
+          </g>
+          <g class="wing wing-r">
+            <ellipse cx="155" cy="150" rx="18" ry="52" fill="#171a26"/>
+          </g>
+
+          <!-- 身体 -->
+          <ellipse cx="100" cy="150" rx="62" ry="76" fill="#1f2231"/>
+          <ellipse cx="100" cy="158" rx="42" ry="60" fill="#fbfcff"/>
+
+          <!-- 头 -->
+          <g class="head">
+            <circle cx="100" cy="72" r="48" fill="#1f2231"/>
+            <ellipse cx="78" cy="72" rx="23" ry="28" fill="#fbfcff"/>
+            <ellipse cx="122" cy="72" rx="23" ry="28" fill="#fbfcff"/>
+            <circle cx="80" cy="70" r="7.5" fill="#10111a"/>
+            <circle cx="124" cy="70" r="7.5" fill="#10111a"/>
+            <circle cx="82.6" cy="67" r="2.6" fill="#ffffff"/>
+            <circle cx="126.6" cy="67" r="2.6" fill="#ffffff"/>
+            <path d="M88 90 L112 90 L100 108 Z" fill="#ff9f1c"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="note n1">♪</div>
+    <div class="note n2">♫</div>
+    <div class="note n3">♪</div>
+    <div class="note n4">♬</div>
+
+    <div class="tip">🐧 企鹅蹦迪中…</div>
+  </div>
+</body>
+</html>
